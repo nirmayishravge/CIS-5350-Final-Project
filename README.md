@@ -21,6 +21,8 @@ What does melanoma need that other cancers don't, and do existing drugs exploit 
 
 PRISM data citation: Corsello et al., Nature Cancer 2020 (doi.org/10.1038/s43018-019-0018-6).
 
+Upload these files into data/ folder before running Section 1. 
+
 ## Repository structure 
 | Folder/file | Contents |
 |---|---|
