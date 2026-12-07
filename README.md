@@ -26,8 +26,8 @@ PRISM data citation: Corsello et al., Nature Cancer 2020 (doi.org/10.1038/s43018
 | Folder/file | Contents |
 |---|---|
 | `melanoma_depmap_analysis.ipynb` | All analysis code (R), run top to bottom |
-| `results/` | Output tables (CSV) |
-| `figures/` | Output figures (PNG) |
+| `results/` | Output tables (CSV), created when the notebook runs |
+| `figures/` | Output figures (PNG), created when the notebook runs |
 | `decisions_log.md` | Analysis decisions and why they were made |
 | `CIS 5350 Implementation Plan.pdf` | Implementation plan developed with AI |
 | `CIS 5350 Final Project ... - Claude.pdf` (3 files) | AI prompt and chat history |
