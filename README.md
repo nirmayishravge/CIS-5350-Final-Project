@@ -1,4 +1,3 @@
-# CIS-5350-Final-Project
 # Melanoma-selective dependencies and drug response (DepMap 26Q3)
 
 BIOM/CIS 5350 Final Project — Nirmayi Shravge
@@ -21,37 +20,42 @@ What does melanoma need that other cancers don't, and do existing drugs exploit 
 
 PRISM data citation: Corsello et al., Nature Cancer 2020 (doi.org/10.1038/s43018-019-0018-6).
 
-Upload these files into data/ folder before running Section 1. 
+**Data location:** the data files are not in this repository because they are too large for GitHub (up to 642 MB). In CoCalc they are stored in `~/P00_Final_Project_Data/data/`, and the notebook reads them from there. To run elsewhere, download the six files from the links above (keep the original file names) and change the folder path in Sections 1–2 of the notebook. 
 
 ## Repository structure 
 | Folder/file | Contents |
 |---|---|
 | `melanoma_depmap_analysis.ipynb` | All analysis code (R), run top to bottom |
-| `data/` | Input files (not on GitHub, see Data above) |
 | `results/` | Output tables (CSV) |
 | `figures/` | Output figures (PNG) |
-| `docs/decisions_log.md` | Analysis decisions and why they were made |
-| `docs/` | AI chat history and implementation plan |
+| `decisions_log.md` | Analysis decisions and why they were made |
+| `CIS 5350 Implementation Plan.pdf` | Implementation plan developed with AI |
+| `CIS 5350 Final Project ... - Claude.pdf` (3 files) | AI prompt and chat history |
 
 ## How to run 
-1. Download the 6 data files listed above to folder named `data/` (keep original file names).
+1. In CoCalc, the data is already in `~/P00_Final_Project_Data/data/`. Elsewhere, download the 6 data files listed above and update the folder path in Sections 1–2.
 2. Open `melanoma_depmap_analysis.ipynb` with the kernel set to R (I used CoCalc).
 3. Required R packages: `tidyverse`, `clusterProfiler`, `org.Hs.eg.db`. 
 4. Run **Kernel → Restart and Run All**. The large CSV files need several GB of RAM. The notebook frees memory before the enrichment step.
 
+## Display item (Figure 1)
+The figure in the write-up is produced by the notebook and saved to:
+- **Figure 1A** (volcano plot, Section 7): `figures/figure1A_volcano.png`
+- **Figure 1B** (drug selectivity vs on-target correlation, Section 12): `figures/figure1B_drugs.png`
+
 ## Outputs 
 | File | Description |
 | :------------------------------------------ | :-------------------------------------------------------- |
-| `results/part1_melanoma_vs_other.csv` | Welch t-test for every gene, melanoma vs other cancers \| |
-| `results/part1_hits_braf_annotation.csv` | 35 melanoma-selective hit with BRAF V600 association |
+| `results/part1_melanoma_vs_other.csv` | Welch t-test for every gene, melanoma vs other cancers |
+| `results/part1_hits_braf_annotation.csv` | 35 melanoma-selective hits with BRAF V600 association |
 | `results/enrichGO_hits.csv` | GO Biological Process enrichment of the hits |
-| `results/part2_matched_drugs.csv` | PRISM drugs whose annotated target is a hit \| |
+| `results/part2_matched_drugs.csv` | PRISM drugs whose annotated target is a hit |
 | `results/part2_drug_sensitivity.csv` | Drug response, melanoma vs other cancers |
 | `results/part2_drug_target_correlation.csv` | Drug response vs target knockout correlation |
 | `figures/figure1A_volcano.png` | Figure 1A: melanoma-selective gene dependencies |
 | `figures/figure1B_drugs.png` | Figure 1B: drug selectivity vs on-target correlation |
 
 ## Key results 
-- 35 genes are melanoma-selective dependencies (FDR < 0.05, effect < -0.2). 9 are BRAF V600-associated (MAPK pathway); the other 25 are lineage/identity genes (e.g. MITF, TFAP2A)
+- 35 genes are melanoma-selective dependencies (FDR < 0.05, effect < -0.2). 9 are BRAF V600-associated (MAPK pathway), 25 are lineage/identity candidates (e.g. MITF, TFAP2A), and 1 (RNF145) could not be tested by BRAF status.
 - 8 of the 35 hits have drugs in PRISM (86 drug entries). 
 - 29 drug-target pairs kill melanoma selectively and track target knockout, all targeting BRAF, MEK1, or ERK2. The lineage dependencies have no matching drugs. 
